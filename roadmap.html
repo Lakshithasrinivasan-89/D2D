@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Roadmap | Degree-to-Destiny</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .roadmap-container {
+            padding: 80px 0;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 40px auto;
+            padding-left: 40px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            border-radius: 10px;
+        }
+
+        .level-section {
+            position: relative;
+            margin-bottom: 60px;
+        }
+
+        .level-dot {
+            position: absolute;
+            left: -48px;
+            top: 0;
+            width: 18px;
+            height: 18px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            box-shadow: 0 0 15px var(--primary-glow);
+            border: 4px solid var(--bg-color);
+        }
+
+        .level-header {
+            margin-bottom: 24px;
+        }
+
+        .level-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .level-tag {
+            font-size: 0.75rem;
+            background: var(--surface-border);
+            padding: 4px 10px;
+            border-radius: 6px;
+            color: var(--text-secondary);
+        }
+
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .course-card {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer;
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-color);
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 10px 30px -10px var(--primary-glow);
+        }
+
+        .course-platform {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            text-transform: uppercase;
+        }
+
+        .course-duration {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .badge {
+            font-size: 0.7rem;
+            padding: 2px 8px;
+            border-radius: 4px;
+            background: var(--surface-border);
+        }
+
+        .project-box {
+            margin-top: 20px;
+            padding: 16px;
+            background: rgba(255, 255, 255, 0.03);
+            border-left: 3px solid var(--secondary-color);
+            border-radius: 0 12px 12px 0;
+        }
+
+        .action-plan {
+            margin-top: 80px;
+            padding: 40px;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            cursor: pointer;
+        }
+
+        .checkbox {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--surface-border);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .checklist-item.checked .checkbox {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .checklist-item.checked .text {
+            text-decoration: line-through;
+            color: var(--text-secondary);
+        }
+
+        .overall-progress {
+            margin-top: 24px;
+        }
+
+        .progress-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <div class="container roadmap-container">
+        <header style="text-align: center; margin-bottom: 60px;">
+            <h1 class="animate-up"><span class="gradient-text">Your Personalized</span> <span
+                    class="primary-gradient">Career Roadmap</span></h1>
+            <p class="animate-up delay-1" style="margin: 0 auto;">We've analyzed the skill gaps in your degree. Here is
+                your 3-level path to being job-ready.</p>
+        </header>
+
+        <div class="timeline">
+            <!-- Level 1 -->
+            <div class="level-section animate-up delay-2">
+                <div class="level-dot"></div>
+                <div class="level-header">
+                    <div class="level-title">Level 1: Foundation <span class="level-tag">Month 1-2</span></div>
+                    <p>Master the core industry tools often skipped in theory classes.</p>
+                </div>
+                <div class="course-grid">
+                    <a href="https://www.coursera.org/search?query=technical%20communication" target="_blank"
+                        class="course-card glass">
+                        <span class="course-platform">Coursera</span>
+                        <h3 style="font-size: 1.1rem;">Professional Technical Communication</h3>
+                        <div class="course-duration">Duration: 4 Weeks <span class="badge">Beginner</span></div>
+                    </a>
+                    <a href="https://grow.google/certificates/data-analytics/" target="_blank"
+                        class="course-card glass">
+                        <span class="course-platform">Google</span>
+                        <h3 style="font-size: 1.1rem;">Data Analysis with Sheets/SQL</h3>
+                        <div class="course-duration">Duration: 6 Weeks <span class="badge">Beginner</span></div>
+                    </a>
+                </div>
+                <div class="project-box">
+                    <h4 style="color: var(--secondary-color); font-size: 0.9rem; margin-bottom: 4px;">Milestone Project
+                    </h4>
+                    <p style="font-size: 0.85rem;">Build a personal "Skills Dashboard" to track your learning metrics.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Level 2 -->
+            <div class="level-section animate-up">
+                <div class="level-dot"></div>
+                <div class="level-header">
+                    <div class="level-title">Level 2: Industry Skills <span class="level-tag">Month 3-5</span></div>
+                    <p>Focus on frameworks and workflows used by professional teams.</p>
+                </div>
+                <div class="course-grid">
+                    <a href="https://www.udemy.com/courses/search/?src=ukw&q=ci+cd" target="_blank"
+                        class="course-card glass">
+                        <span class="course-platform">Udemy</span>
+                        <h3 style="font-size: 1.1rem;">Modern Workflow & CI/CD</h3>
+                        <div class="course-duration">Duration: 8 Weeks <span class="badge">Intermediate</span></div>
+                    </a>
+                    <a href="https://www.freecodecamp.org/learn" target="_blank" class="course-card glass">
+                        <span class="course-platform">FreeCodeCamp</span>
+                        <h3 style="font-size: 1.1rem;">Advanced Problem Solving</h3>
+                        <div class="course-duration">Duration: 10 Weeks <span class="badge">Intermediate</span></div>
+                    </a>
+                </div>
+                <div class="project-box">
+                    <h4 style="color: var(--secondary-color); font-size: 0.9rem; margin-bottom: 4px;">Milestone Project
+                    </h4>
+                    <p style="font-size: 0.85rem;">Collaborate on an Open Source issue or build a full-stack tool.</p>
+                </div>
+            </div>
+
+            <!-- Level 3 -->
+            <div class="level-section animate-up">
+                <div class="level-dot"></div>
+                <div class="level-header">
+                    <div class="level-title">Level 3: Job Ready <span class="level-tag">Month 6+</span></div>
+                    <p>Final polish: Interview prep, advanced projects, and portfolio optimization.</p>
+                </div>
+                <div class="course-grid">
+                    <a href="https://www.linkedin.com/learning/topics/interview-preparation" target="_blank"
+                        class="course-card glass">
+                        <span class="course-platform">LinkedIn Learning</span>
+                        <h3 style="font-size: 1.1rem;">Interview Mastery for Tech Roles</h3>
+                        <div class="course-duration">Duration: 3 Weeks <span class="badge">Advanced</span></div>
+                    </a>
+                </div>
+                <p style="margin-top: 16px; color: #4ade80; font-weight: 600;">Outcome: Ready for Jr. Specialist Roles
+                </p>
+            </div>
+        </div>
+
+        <div class="action-plan glass animate-up">
+            <h2 style="margin-bottom: 24px;">Personal Action Plan</h2>
+            <div id="checklist">
+                <div class="checklist-item" onclick="toggleCheck(this)">
+                    <div class="checkbox"></div>
+                    <span class="text">Complete LinkedIn Profile Optimization</span>
+                </div>
+                <div class="checklist-item" onclick="toggleCheck(this)">
+                    <div class="checkbox"></div>
+                    <span class="text">Set up GitHub portfolio and first repo</span>
+                </div>
+                <div class="checklist-item" onclick="toggleCheck(this)">
+                    <div class="checkbox"></div>
+                    <span class="text">Research top 5 companies in your field</span>
+                </div>
+                <div class="checklist-item" onclick="toggleCheck(this)">
+                    <div class="checkbox"></div>
+                    <span class="text">Start "Month 1" foundational course</span>
+                </div>
+            </div>
+
+            <div class="overall-progress">
+                <div class="progress-meta">
+                    <span>Overall Readiness</span>
+                    <span id="progressPercent">0%</span>
+                </div>
+                <div class="relevance-score">
+                    <div class="relevance-fill" id="overallBar"></div>
+                </div>
+                <p style="margin-top: 12px; font-style: italic; font-size: 0.9rem;">"Consistency is the bridge between
+                    goals and accomplishment." — AI Mentor</p>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 60px;">
+            <a href="index.html" class="btn btn-primary">Back to Home</a>
+        </div>
+    </div>
+
+    <script>
+        // Reload to landing check
+        if (performance.getEntriesByType('navigation')[0].type === 'reload') {
+            window.location.href = 'index.html';
+        }
+
+        function toggleCheck(el) {
+            el.classList.toggle('checked');
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const total = document.querySelectorAll('.checklist-item').length;
+            const checked = document.querySelectorAll('.checklist-item.checked').length;
+            const percent = Math.round((checked / total) * 100);
+
+            document.getElementById('progressPercent').textContent = percent + '%';
+            document.getElementById('overallBar').style.width = percent + '%';
+        }
+
+        // Initialize progress
+        updateProgress();
+    </script>
+</body>
+
+</html>

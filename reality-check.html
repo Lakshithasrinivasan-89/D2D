@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reality Check | Degree-to-Destiny</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .dashboard {
+            padding: 100px 0;
+            min-height: 100vh;
+        }
+
+        .header-section {
+            margin-bottom: 48px;
+            text-align: center;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+
+        .card {
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--primary-glow);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+        }
+
+        .card-title {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .card-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .relevance-score {
+            height: 8px;
+            background: var(--surface-border);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .relevance-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            width: 0%;
+            transition: width 1.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .tag-high {
+            background: rgba(34, 197, 94, 0.2);
+            color: #4ade80;
+        }
+
+        .tag-medium {
+            background: rgba(234, 179, 8, 0.2);
+            color: #fbbf24;
+        }
+
+        .tag-low {
+            background: rgba(239, 68, 68, 0.2);
+            color: #f87171;
+        }
+
+        .skills-list {
+            margin-top: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            border: 1px solid var(--surface-border);
+        }
+
+        .floating-action {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            z-index: 100;
+        }
+
+        .salary-range {
+            font-size: 1.25rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #4ade80, #38bdf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <section class="dashboard">
+        <div class="container">
+            <div class="header-section">
+                <h1 class="animate-up"><span class="gradient-text">Degree</span> <span class="primary-gradient">Reality
+                        Check</span></h1>
+                <p class="animate-up" id="welcomeMsg" style="margin: 0 auto;">Analyzing your profile...</p>
+            </div>
+
+            <div class="grid animate-up delay-1">
+                <!-- Industry Relevance -->
+                <div class="card glass">
+                    <div class="card-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 20V10"></path>
+                            <path d="M18 20V4"></path>
+                            <path d="M6 20V16"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="card-title">Industry Relevance</span>
+                        <div class="card-value" id="relevanceValue">0%</div>
+                        <div class="relevance-score">
+                            <div class="relevance-fill" id="relevanceFill"></div>
+                        </div>
+                    </div>
+                    <p style="font-size: 0.85rem; padding-top: 8px;">Based on current market demand for your
+                        specialization.</p>
+                </div>
+
+                <!-- Job Demand -->
+                <div class="card glass">
+                    <div class="card-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                    </div>
+                    <span class="card-title">Market Demand</span>
+                    <div id="demandTag"></div>
+                    <p style="font-size: 0.85rem;">Competition level for entry-level roles in your field.</p>
+                </div>
+
+                <!-- Average Salary -->
+                <div class="card glass">
+                    <div class="card-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="1" x2="12" y2="23"></line>
+                            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                        </svg>
+                    </div>
+                    <span class="card-title">Est. Fresher Salary</span>
+                    <div class="salary-range" id="salaryValue">₹0 - 0 LPA</div>
+                    <p style="font-size: 0.85rem;">Realistic annual package for fresh graduates today.</p>
+                </div>
+            </div>
+
+            <div class="grid animate-up delay-2">
+                <!-- Skill Gaps -->
+                <div class="card glass" style="grid-column: span 2;">
+                    <div class="card-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path
+                                d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z">
+                            </path>
+                            <line x1="12" y1="9" x2="12" y2="13"></line>
+                            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                        </svg>
+                    </div>
+                    <span class="card-title">Skills Missing from Syllabus</span>
+                    <p style="margin-bottom: 0;">Industry veterans say these are critical but rarely taught in college:
+                    </p>
+                    <div class="skills-list" id="skillGaps">
+                        <!-- Skills will be injected -->
+                    </div>
+                </div>
+
+                <div class="card glass"
+                    style="justify-content: center; align-items: center; border-style: dashed; border-width: 2px;">
+                    <p style="text-align: center; color: var(--text-primary); font-weight: 600;">Ready to bridge the
+                        gap?</p>
+                    <a href="roadmap.html" class="btn btn-primary" style="margin-top: 16px;">Generate Roadmap</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Reload to landing check
+            if (performance.getEntriesByType('navigation')[0].type === 'reload') {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            const profile = JSON.parse(localStorage.getItem('userProfile') || '{}');
+            const welcomeMsg = document.getElementById('welcomeMsg');
+
+            if (profile.degree) {
+                welcomeMsg.textContent = `Reality report for ${profile.degree} in ${profile.major}`;
+            }
+
+            // Mock Data Generator
+            const analytics = {
+                "Computer Science (CSE)": { relevance: 92, demand: "High", salary: "6 - 15 LPA", gaps: ["System Design", "CI/CD Pipelines", "Containerization (Docker)", "Modern Frameworks", "Soft Skills"] },
+                "Electronics (ECE)": { relevance: 78, demand: "Medium", salary: "4 - 8 LPA", gaps: ["PCB Design", "Embedded Testing", "IoT Protocols", "VLSI Practical Tools"] },
+                "Mathematics": { relevance: 85, demand: "High", salary: "5 - 12 LPA", gaps: ["Data Visualization", "Python/R Programming", "Statistical Models", "Financial Literacy"] },
+                "Accounting & Finance": { relevance: 88, demand: "High", salary: "4 - 10 LPA", gaps: ["Advanced Excel", "ERP Systems (SAP)", "IFRS Standards", "FinTech Trends"] },
+                "Economics": { relevance: 70, demand: "Medium", salary: "4 - 9 LPA", gaps: ["Data Analytics", "Policy Impact Analysis", "Market Research Tools", "SQL"] }
+            };
+
+            const defaultData = { relevance: 65, demand: "Medium", salary: "3 - 7 LPA", gaps: ["Problem Solving", "Professional Ethics", "Communication", "Basic Tech Literacy"] };
+            const data = analytics[profile.major] || defaultData;
+
+            // Animate values
+            setTimeout(() => {
+                document.getElementById('relevanceFill').style.width = data.relevance + '%';
+                animateNumber('relevanceValue', 0, data.relevance, '%');
+
+                const demandTag = document.getElementById('demandTag');
+                demandTag.innerHTML = `<span class="tag tag-${data.demand.toLowerCase()}">${data.demand}</span>`;
+
+                document.getElementById('salaryValue').textContent = data.salary;
+
+                const skillGaps = document.getElementById('skillGaps');
+                data.gaps.forEach(skill => {
+                    const span = document.createElement('span');
+                    span.className = 'skill-item';
+                    span.textContent = skill;
+                    skillGaps.appendChild(span);
+                });
+            }, 500);
+        });
+
+        function animateNumber(id, start, end, suffix) {
+            let current = start;
+            const obj = document.getElementById(id);
+            const duration = 1500;
+            const stepTime = Math.abs(Math.floor(duration / (end - start)));
+
+            const timer = setInterval(() => {
+                current++;
+                obj.textContent = current + suffix;
+                if (current >= end) clearInterval(timer);
+            }, stepTime);
+        }
+    </script>
+</body>
+
+</html>

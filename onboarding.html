@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Onboarding | Tell Me About You</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .onboarding-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .form-card {
+            width: 100%;
+            max-width: 540px;
+            padding: 48px;
+            position: relative;
+        }
+
+        .progress-container {
+            margin-bottom: 32px;
+        }
+
+        .progress-label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: var(--surface-border);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            width: 25%;
+            transition: width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .step {
+            display: none;
+        }
+
+        .step.active {
+            display: block;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        select,
+        input {
+            width: 100%;
+            padding: 14px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--surface-border);
+            border-radius: 12px;
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        select:focus,
+        input:focus {
+            border-color: var(--primary-color);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 0 4px var(--primary-glow);
+        }
+
+        select option {
+            background: #1a1f2e;
+            color: white;
+        }
+
+        .btn-group {
+            margin-top: 32px;
+            display: flex;
+            gap: 16px;
+        }
+
+        .interest-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .interest-card {
+            padding: 16px;
+            text-align: center;
+            border: 1px solid var(--surface-border);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.02);
+            font-size: 0.9rem;
+        }
+
+        .interest-card.selected {
+            border-color: var(--primary-color);
+            background: var(--primary-glow);
+            color: var(--primary-color);
+        }
+
+        .step-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .step-desc {
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <section class="onboarding-section">
+        <div class="form-card glass">
+            <div class="progress-container">
+                <span class="progress-label" id="progressLabel">Step 1 of 4</span>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+
+            <form id="onboardingForm">
+                <!-- Step 1: Degree -->
+                <div class="step active" data-step="1">
+                    <h2 class="step-title">Degree Selection</h2>
+                    <p class="step-desc">Pick your path. This helps us tailor your roadmap.</p>
+                    <div class="form-group">
+                        <label for="degree">What degree are you pursuing?</label>
+                        <select id="degree" required>
+                            <option value="" disabled selected>Choose a degree</option>
+                            <option value="B.Tech">Bachelor of Technology (B.Tech)</option>
+                            <option value="B.Sc">Bachelor of Science (B.Sc)</option>
+                            <option value="B.Com">Bachelor of Commerce (B.Com)</option>
+                            <option value="BA">Bachelor of Arts (BA)</option>
+                            <option value="BCA">Bachelor of Computer Applications (BCA)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Step 2: Major -->
+                <div class="step" data-step="2">
+                    <h2 class="step-title">Specialization</h2>
+                    <p class="step-desc">Tell us your focus area within your degree.</p>
+                    <div class="form-group">
+                        <label for="major">Select your Major / Specialization</label>
+                        <select id="major" required disabled>
+                            <option value="" disabled selected>Select Major</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Step 3: Duration -->
+                <div class="step" data-step="3">
+                    <h2 class="step-title">Timeframe</h2>
+                    <p class="step-desc">How long is your journey and where are you now?</p>
+                    <div class="form-group">
+                        <label for="duration">Total Duration (Years)</label>
+                        <input type="number" id="duration" min="1" max="5" placeholder="e.g. 4" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="currentYear">Current Year of Study</label>
+                        <input type="number" id="currentYear" min="1" max="5" placeholder="e.g. 2" required>
+                    </div>
+                </div>
+
+                <!-- Step 4: Opportunities -->
+                <div class="step" data-step="4">
+                    <h2 class="step-title">Market Opportunities</h2>
+                    <p class="step-desc">Based on your major, these are the high-growth roles available.</p>
+                    <div id="opportunitiesList" class="interest-cards">
+                        <!-- Dynamic Opportunities -->
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button type="button" class="btn glass" id="prevBtn"
+                        style="display: none; padding: 14px 24px; color: var(--text-secondary);">Back</button>
+                    <button type="button" class="btn btn-primary" id="nextBtn" style="flex: 1;">Next</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <script>
+        const degreeData = {
+            "B.Tech": ["Computer Science (CSE)", "Electronics (ECE)", "Mechanical Engineering", "Civil Engineering", "Information Technology"],
+            "B.Sc": ["Mathematics", "Physics", "Computer Science", "Biology", "Chemistry"],
+            "B.Com": ["Accounting & Finance", "Banking & Insurance", "Marketing", "Business Analytics"],
+            "BA": ["Economics", "Psychology", "English Literature", "Political Science", "Sociology"],
+            "BCA": ["Mobile Apps", "Cloud Computing", "Cyber Security", "Web Development"]
+        };
+
+        const opportunityData = {
+            "Computer Science (CSE)": ["Software Engineer", "Systems Architect", "Backend Dev", "QA Engineer"],
+            "Electronics (ECE)": ["Embedded Engineer", "VLSI Designer", "IoT Specialist", "Network Engineer"],
+            "Mechanical Engineering": ["CAD Designer", "Robotics Specialist", "HVAC Engineer", "Auto Consultant"],
+            "Mathematics": ["Data Scientist", "Quantitative Analyst", "Statistician", "Actuary"],
+            "Physics": ["Research Scientist", "Lab Technician", "Optical Engineer", "Data Analyst"],
+            "Accounting & Finance": ["Chartered Accountant", "Budget Analyst", "Investment Banker", "Tax Consultant"],
+            "Economics": ["Policy Analyst", "Market Researcher", "Financial Advisor", "Econometrician"],
+            "Web Development": ["Frontend Dev", "Fullstack Developer", "UI Designer", "CMS Expert"],
+            "default": ["Junior Consultant", "Research Associate", "Project Coordinator", "Strategic Planner"]
+        };
+
+        const steps = document.querySelectorAll('.step');
+        const progressFill = document.getElementById('progressFill');
+        const progressLabel = document.getElementById('progressLabel');
+        const nextBtn = document.getElementById('nextBtn');
+        const prevBtn = document.getElementById('prevBtn');
+        const degreeSelect = document.getElementById('degree');
+        const majorSelect = document.getElementById('major');
+        const opportunitiesList = document.getElementById('opportunitiesList');
+
+        let currentStep = 1;
+
+        // Reload to landing check
+        if (performance.getEntriesByType('navigation')[0].type === 'reload') {
+            window.location.href = 'index.html';
+        }
+
+        degreeSelect.addEventListener('change', () => {
+            const majors = degreeData[degreeSelect.value];
+            majorSelect.innerHTML = '<option value="" disabled selected>Select Major</option>';
+            majors.forEach(m => {
+                const opt = document.createElement('option');
+                opt.value = m;
+                opt.textContent = m;
+                majorSelect.appendChild(opt);
+            });
+            majorSelect.disabled = false;
+        });
+
+        function populateOpportunities() {
+            const major = majorSelect.value;
+            const opps = opportunityData[major] || opportunityData["default"];
+            opportunitiesList.innerHTML = '';
+            opps.forEach(opp => {
+                const card = document.createElement('div');
+                card.className = 'interest-card';
+                card.style.cursor = 'default';
+                card.textContent = opp;
+                opportunitiesList.appendChild(card);
+            });
+        }
+
+        function updateStep() {
+            steps.forEach(s => s.classList.remove('active'));
+            document.querySelector(`.step[data-step="${currentStep}"]`).classList.add('active');
+
+            progressFill.style.width = `${(currentStep / 4) * 100}%`;
+            progressLabel.textContent = `Step ${currentStep} of 4`;
+
+            prevBtn.style.display = currentStep === 1 ? 'none' : 'block';
+            nextBtn.textContent = currentStep === 4 ? 'See Reality Check' : 'Next';
+
+            if (currentStep === 4) {
+                populateOpportunities();
+            }
+        }
+
+        nextBtn.addEventListener('click', () => {
+            const currentStepEl = document.querySelector(`.step[data-step="${currentStep}"]`);
+            const inputs = currentStepEl.querySelectorAll('input, select');
+            let valid = true;
+            inputs.forEach(input => {
+                if (!input.checkValidity()) {
+                    input.reportValidity();
+                    valid = false;
+                }
+            });
+
+            if (!valid) return;
+
+            if (currentStep < 4) {
+                currentStep++;
+                updateStep();
+            } else {
+                // Save basic data to localStorage for the next pages
+                const data = {
+                    degree: degreeSelect.value,
+                    major: majorSelect.value,
+                    year: document.getElementById('currentYear').value,
+                    duration: document.getElementById('duration').value
+                };
+                localStorage.setItem('userProfile', JSON.stringify(data));
+                window.location.href = 'reality-check.html';
+            }
+        });
+
+        prevBtn.addEventListener('click', () => {
+            if (currentStep > 1) {
+                currentStep--;
+                updateStep();
+            }
+        });
+    </script>
+</body>
+
+</html>
