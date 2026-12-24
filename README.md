@@ -16,12 +16,4 @@
 - **Vanilla CSS:** Custom design system with modern aesthetics.
 - **Vanilla JavaScript:** Reactive UI logic and dynamic data rendering.
 
-## 📦 Deployment
 
-This project is a high-quality static site. To deploy:
-1. Clone the repository.
-2. Open `index.html` in any modern browser.
-3. For public hosting, you can use **GitHub Pages**, **Vercel**, or **Netlify**.
-
----
-*Developed for a high-end hackathon grade experience.*
